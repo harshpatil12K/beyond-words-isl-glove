@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "ISL Smart Glove Virtual Test",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 115, "left": 15, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "thumb", "top": 15, "left": 365, "attrs": { "value": "512" } },
+    { "type": "wokwi-potentiometer", "id": "index", "top": 15, "left": 500, "attrs": { "value": "512" } },
+    { "type": "wokwi-potentiometer", "id": "middle", "top": 15, "left": 635, "attrs": { "value": "512" } },
+    { "type": "wokwi-potentiometer", "id": "ring", "top": 15, "left": 770, "attrs": { "value": "512" } },
+    { "type": "wokwi-potentiometer", "id": "pinky", "top": 15, "left": 905, "attrs": { "value": "512" } },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": 330, "left": 390, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:3V3", "thumb:VCC", "red", [] ],
+    [ "esp:GND.1", "thumb:GND", "black", [] ],
+    [ "thumb:SIG", "esp:32", "green", [] ],
+
+    [ "esp:3V3", "index:VCC", "red", [] ],
+    [ "esp:GND.1", "index:GND", "black", [] ],
+    [ "index:SIG", "esp:33", "green", [] ],
+
+    [ "esp:3V3", "middle:VCC", "red", [] ],
+    [ "esp:GND.1", "middle:GND", "black", [] ],
+    [ "middle:SIG", "esp:34", "green", [] ],
+
+    [ "esp:3V3", "ring:VCC", "red", [] ],
+    [ "esp:GND.1", "ring:GND", "black", [] ],
+    [ "ring:SIG", "esp:35", "green", [] ],
+
+    [ "esp:3V3", "pinky:VCC", "red", [] ],
+    [ "esp:GND.1", "pinky:GND", "black", [] ],
+    [ "pinky:SIG", "esp:VP", "green", [] ],
+
+    [ "esp:3V3", "mpu:VCC", "red", [] ],
+    [ "esp:GND.1", "mpu:GND", "black", [] ],
+    [ "mpu:SDA", "esp:21", "blue", [] ],
+    [ "mpu:SCL", "esp:22", "yellow", [] ]
+  ],
+  "dependencies": {}
+}

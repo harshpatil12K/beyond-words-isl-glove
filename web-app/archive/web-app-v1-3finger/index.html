@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignVoice — A Voice That Tells Your Story</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 12h1m3-5v10m4-8v6m4-9v12m4-7v2" />
+          </svg>
+        </span>
+        <span class="brand-name">SignVoice</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a href="#home" class="nav-pill active" data-section="home">Home</a>
+        <a href="#signs" class="nav-pill" data-section="signs">Signs</a>
+        <a href="#customize" class="nav-pill" data-section="customize">Customize</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" title="Switch theme" aria-label="Switch theme">
+          <svg id="sunIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="connectBtn" class="btn-connect" type="button">
+          <span class="status-dot" id="bleDot"></span>
+          <span id="bleLabel">Connect</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">3-FINGER ISL GLOVE · PROTOTYPE</p>
+
+          <!-- Animated Soundwave Emblem (replaces candle flame) -->
+          <div class="sound-orb" aria-hidden="true">
+            <div class="orb-ring orb-ring-1"></div>
+            <div class="orb-ring orb-ring-2"></div>
+            <div class="orb-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            A voice that tells<br />
+            <span class="accent-text">your story</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Every finger bend becomes a spoken phrase. Crafted for effortless Indian Sign Language communication, ready to grow with your glove.
+          </p>
+
+          <div class="hero-ctas">
+            <button id="heroConnectBtn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7 7 10 10-5 5V2l5 5L7 17"></path>
+              </svg>
+              Connect Glove
+            </button>
+            <a href="#customize" class="btn btn-secondary">Customize Signs</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-box">
+              <span class="trust-icon">3</span>
+              <span class="trust-label">Flex Sensors</span>
+            </div>
+            <div class="trust-box">
+              <span class="trust-icon">7</span>
+              <span class="trust-label">Active Signs</span>
+            </div>
+            <div class="trust-box">
+              <span class="trust-icon">BLE</span>
+              <span class="trust-label">Wireless Link</span>
+            </div>
+            <div class="trust-box">
+              <span class="trust-icon">TTS</span>
+              <span class="trust-label">Instant Voice</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Quick Preview Grid (mirrors Lumière 2x2 hero preview) -->
+        <div class="hero-preview">
+          <div class="preview-header">
+            <span class="eyebrow-sm">ACTIVE PHRASES</span>
+            <span class="pill-muted">Draft v1 · Editable</span>
+          </div>
+          <div class="preview-grid" id="heroPreviewGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNS / PHRASE SHOP SECTION (replaces candle storefront grid) -->
+    <section id="signs" class="signs-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">SIGN COLLECTION</p>
+          <h2 class="section-title">Words at your fingertips</h2>
+          <p class="section-subtitle">
+            Each 3-finger combination maps to its own spoken phrase. Tap any card to hear it out loud, or reshape it below.
+          </p>
+          <span class="pill-muted">Thumb · Index · Middle</span>
+        </div>
+
+        <!-- Search + Filter Bar -->
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="phraseSearch" type="search" placeholder="Search phrases or fingers (e.g., water, thumb)..." aria-label="Search phrases" />
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter by bent finger count">
+            <button class="filter-pill active" data-filter="all" type="button">All (7)</button>
+            <button class="filter-pill" data-filter="1" type="button">1 Finger</button>
+            <button class="filter-pill" data-filter="2" type="button">2 Fingers</button>
+            <button class="filter-pill" data-filter="3" type="button">3 Fingers</button>
+          </div>
+        </div>
+
+        <!-- Phrase Cards Grid -->
+        <div class="signs-grid" id="signsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMIZE STUDIO SECTION (Hand Model + Volume-Style Finger Sliders) -->
+    <section id="customize" class="customize-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">CUSTOMIZE SIGN</p>
+          <h2 class="section-title">Shape your sign</h2>
+          <p class="section-subtitle">
+            Pull any finger bar down like a volume slider to bend that finger on the model, then assign the phrase you want it to speak.
+          </p>
+        </div>
+
+        <div class="studio-card">
+          <!-- Left: Interactive Hand Model -->
+          <div class="model-stage">
+            <div class="stage-top">
+              <span class="stage-badge" id="signCodeBadge">Sign: T Flat · I Flat · M Flat</span>
+              <span class="stage-hint" id="restHint">Rest State (All Flat)</span>
+            </div>
+
+            <div class="hand-canvas-wrap">
+              <div class="hand-glow" aria-hidden="true"></div>
+              <svg id="handSvg" viewBox="0 0 320 330" class="hand-svg" role="img" aria-label="Interactive 3-finger hand model">
+                <defs>
+                  <linearGradient id="palmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#352d27" />
+                    <stop offset="55%" stop-color="#221c18" />
+                    <stop offset="100%" stop-color="#14100d" />
+                  </linearGradient>
+                  <linearGradient id="fingerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4a3e34" />
+                    <stop offset="100%" stop-color="#26201b" />
+                  </linearGradient>
+                  <linearGradient id="bentGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e4ad58" />
+                    <stop offset="100%" stop-color="#9b6a24" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                <!-- Wrist & Palm -->
+                <path d="M118 298 L112 252 C98 238 96 205 104 176 C108 160 122 152 142 152 L196 154 C216 156 228 172 228 194 L222 246 C220 264 210 278 202 298 Z"
+                  fill="url(#palmGrad)" stroke="#4c3e32" stroke-width="2" />
+                <!-- Subtle palm crease lines -->
+                <path d="M126 196 Q160 206 198 194" fill="none" stroke="#473a30" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
+                <path d="M132 226 Q166 238 194 216" fill="none" stroke="#473a30" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+
+                <!-- Ring Finger (Inactive / Future) -->
+                <g opacity="0.32">
+                  <rect x="176" y="72" width="22" height="90" rx="11" fill="url(#fingerGrad)" stroke="#4c3e32" stroke-width="1.5" />
+                  <circle cx="187" cy="116" r="2.5" fill="#6d5d4f" />
+                </g>
+
+                <!-- Pinky Finger (Inactive / Future) -->
+                <g opacity="0.28">
+                  <rect x="204" y="96" width="20" height="78" rx="10" fill="url(#fingerGrad)" stroke="#4c3e32" stroke-width="1.5" />
+                  <circle cx="214" cy="134" r="2" fill="#6d5d4f" />
+                </g>
+
+                <!-- MIDDLE FINGER (Active) -->
+                <g id="fingerMiddle">
+                  <!-- Proximal base -->
+                  <rect id="midProx" x="145" y="96" width="25" height="68" rx="12.5" fill="url(#fingerGrad)" stroke="#6c5640" stroke-width="1.8" />
+                  <!-- Upper curling segment -->
+                  <g id="midTipGroup">
+                    <rect id="midDist" x="145" y="34" width="25" height="68" rx="12.5" fill="url(#fingerGrad)" stroke="#d19a47" stroke-width="1.8" />
+                    <circle cx="157.5" cy="46" r="5" fill="#d19a47" opacity="0.35" />
+                  </g>
+                  <circle id="midJoint" cx="157.5" cy="100" r="3.5" fill="#d19a47" opacity="0.7" />
+                </g>
+
+                <!-- INDEX FINGER (Active) -->
+                <g id="fingerIndex">
+                  <rect id="idxProx" x="113" y="102" width="25" height="64" rx="12.5" fill="url(#fingerGrad)" stroke="#6c5640" stroke-width="1.8" />
+                  <g id="idxTipGroup">
+                    <rect id="idxDist" x="113" y="44" width="25" height="64" rx="12.5" fill="url(#fingerGrad)" stroke="#d19a47" stroke-width="1.8" />
+                    <circle cx="125.5" cy="56" r="5" fill="#d19a47" opacity="0.35" />
+                  </g>
+                  <circle id="idxJoint" cx="125.5" cy="106" r="3.5" fill="#d19a47" opacity="0.7" />
+                </g>
+
+                <!-- THUMB (Active, nested pivot at palm base so it never detaches) -->
+                <g transform="translate(108, 218)">
+                  <g id="fingerThumb" transform="rotate(-34)">
+                    <rect id="thumbProx" x="-11" y="-52" width="22" height="54" rx="11" fill="url(#fingerGrad)" stroke="#6c5640" stroke-width="1.8" />
+                    <g transform="translate(0, -48)">
+                      <g id="thumbTipGroup" transform="rotate(-6)">
+                        <rect id="thumbDist" x="-10.5" y="-44" width="21" height="46" rx="10.5" fill="url(#fingerGrad)" stroke="#d19a47" stroke-width="1.8" />
+                        <circle cx="0" cy="-32" r="4.5" fill="#d19a47" opacity="0.35" />
+                      </g>
+                    </g>
+                    <circle id="thumbJoint" cx="0" cy="-48" r="3.5" fill="#d19a47" opacity="0.7" />
+                  </g>
+                </g>
+
+                <!-- Finger Name Callouts -->
+                <g class="svg-labels" font-size="11" font-family="system-ui, sans-serif" fill="#cfc6bd">
+                  <text x="26" y="120" font-weight="600">Thumb</text>
+                  <text x="108" y="26" font-weight="600">Index</text>
+                  <text x="148" y="20" font-weight="600">Middle</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="finger-readout-row">
+              <span class="readout-pill" id="thumbReadout">Thumb: 0% bent</span>
+              <span class="readout-pill" id="indexReadout">Index: 0% bent</span>
+              <span class="readout-pill" id="middleReadout">Middle: 0% bent</span>
+            </div>
+          </div>
+
+          <!-- Right: Volume-Style Vertical Sliders + Phrase Editor -->
+          <div class="controls-stage">
+            <div class="sliders-header">
+              <span class="eyebrow-sm">PULL DOWN TO BEND</span>
+              <span class="sliders-sub">Top = Flat · Bottom = Bent</span>
+            </div>
+
+            <div class="volume-sliders-row">
+              <!-- Thumb Volume Bar -->
+              <div class="vslider-col">
+                <span class="vslider-end">FLAT</span>
+                <div class="vslider-track" data-finger="thumb" role="slider" tabindex="0" aria-label="Thumb bend volume bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                  <div class="vslider-fill" style="height: 100%"></div>
+                  <div class="vslider-thumb" style="bottom: calc(100% - 14px)"></div>
+                </div>
+                <span class="vslider-end">BENT</span>
+                <span class="vslider-name">Thumb</span>
+                <span class="vslider-state" id="thumbStateTag">FLAT</span>
+              </div>
+
+              <!-- Index Volume Bar -->
+              <div class="vslider-col">
+                <span class="vslider-end">FLAT</span>
+                <div class="vslider-track" data-finger="index" role="slider" tabindex="0" aria-label="Index bend volume bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                  <div class="vslider-fill" style="height: 100%"></div>
+                  <div class="vslider-thumb" style="bottom: calc(100% - 14px)"></div>
+                </div>
+                <span class="vslider-end">BENT</span>
+                <span class="vslider-name">Index</span>
+                <span class="vslider-state" id="indexStateTag">FLAT</span>
+              </div>
+
+              <!-- Middle Volume Bar -->
+              <div class="vslider-col">
+                <span class="vslider-end">FLAT</span>
+                <div class="vslider-track" data-finger="middle" role="slider" tabindex="0" aria-label="Middle bend volume bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                  <div class="vslider-fill" style="height: 100%"></div>
+                  <div class="vslider-thumb" style="bottom: calc(100% - 14px)"></div>
+                </div>
+                <span class="vslider-end">BENT</span>
+                <span class="vslider-name">Middle</span>
+                <span class="vslider-state" id="middleStateTag">FLAT</span>
+              </div>
+            </div>
+
+            <!-- Phrase Editor -->
+            <div class="phrase-editor">
+              <label for="customPhraseInput" class="editor-label">Phrase for this sign</label>
+              <input id="customPhraseInput" type="text" placeholder="Pull at least one finger down to assign a phrase..." />
+
+              <div class="editor-actions">
+                <button id="testVoiceBtn" class="btn btn-secondary" type="button">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  Test Voice
+                </button>
+                <button id="useSignBtn" class="btn btn-primary" type="button">Use This Sign</button>
+              </div>
+
+              <div class="editor-footer">
+                <span id="editorFeedback" class="editor-feedback"></span>
+                <button id="resetPhrasesBtn" class="text-link" type="button">Reset default phrases</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Spoken Phrase Popup Banner -->
+  <div id="speechPopup" class="speech-popup hidden" role="status" aria-live="polite">
+    <div class="popup-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+    </div>
+    <div class="popup-body">
+      <span class="popup-meta" id="popupMeta">Sign Detected</span>
+      <strong class="popup-text" id="popupText">Hello</strong>
+    </div>
+    <button id="closePopupBtn" class="popup-close" type="button" aria-label="Close popup">&times;</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SignVoice</strong>
+        <span>3-Finger ISL Sign-to-Speech Prototype</span>
+      </div>
+      <span class="footer-note">Draft Design v1 · Expandable for 4–5 fingers &amp; BLE firmware</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
